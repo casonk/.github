@@ -23,6 +23,9 @@ Mark items `[x]` when complete and move them to Done.
 
 ## Done
 
+- [x] [manual:2026-11-30] **Reusable AI attribution check.** `attribution-check.yml`
+  fails a pull request whose commits, title, or description attribute work to
+  an AI tool. Patterns stay identical to traction-control's `commit-msg` hook.
 - [x] [manual:2026-08-27] Serve issue and pull-request templates as account-wide
   community-health defaults from this repository.
 - [x] [manual:2026-08-28] Add the `## Sudo Boundary` section to `AGENTS.md`.

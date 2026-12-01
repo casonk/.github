@@ -15,6 +15,13 @@ Unlike `CHATHISTORY.md`, this file should keep only reusable lessons that should
 
 ## Lessons
 
+- The AI attribution check copies its names and four patterns from
+  traction-control's `commit-msg` hook. Change the two copies together; the
+  shell test diffs them when both checkouts are present. Commit messages drop
+  lines that start with `#`, matching the hook. Pull-request titles and
+  descriptions keep those lines, because a leading `#` there is a heading.
+  Callers pin `@main`, so the workflow file has to be on `main` before a
+  caller pull request can find it.
 - PyPI trusted publishing rejects OIDC tokens from reusable workflow publish
   jobs. Keep the build reusable, then download its artifact and invoke
   `pypa/gh-action-pypi-publish` in the caller's top-level job. That requires

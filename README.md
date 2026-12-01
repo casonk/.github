@@ -53,6 +53,7 @@ Call these from any repository in the `casonk` account using `uses: casonk/.gith
 | `python-ci.yml` | Matrix Python CI: install, pre-commit, pytest; optional Codecov upload | `python-versions` (JSON array, `auto` or `auto-edges`), `python-count`, `install-extra`, `run-pytest`, `runs-on`, `coverage`, `coverage-source`, `coverage-use-oidc`, `coverage-fail-on-error`; secret `CODECOV_TOKEN` |
 | `install-check.yml` | Installs the package on Linux/macOS/Windows, then asserts every shipped module imports and every console script runs | `python-versions` (JSON array, `auto` or `auto-edges`), `operating-systems`, `install-extra` |
 | `secret-scan.yml` | Gitleaks secret scanning (push/PR + scheduled full history) | `gitleaks-version`, `runs-on` |
+| `attribution-check.yml` | Fail a pull request whose commits, title, or description attribute work to an AI tool | `runs-on` |
 | `python-build.yml` | Build a wheel and source distribution for a caller's publish job | `runs-on` |
 | `python-publish.yml` | Legacy publish workflow; PyPI rejects its OIDC token because the publish job is reusable | `package-name` |
 | `shell-ci.yml` | ShellCheck + optional test script | `run-tests`, `test-script`, `runs-on` |
@@ -75,6 +76,22 @@ jobs:
     with:
       python-versions: '["3.10", "3.12"]'
 ```
+
+### Example: AI attribution caller
+
+```yaml
+# .github/workflows/attribution-check.yml
+name: AI attribution
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  attribution:
+    uses: casonk/.github/.github/workflows/attribution-check.yml@main
+```
+
+Merge this workflow to `main` before merging callers. A caller pinned at `@main` cannot see the file until then.
 
 ### Example: Install check caller
 

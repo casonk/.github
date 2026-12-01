@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `attribution-check.yml` fails a pull request whose commits, title, or description attribute work to an AI tool, using the same four patterns as traction-control's `commit-msg` hook. Callers add `.github/workflows/attribution-check.yml` with `uses: casonk/.github/.github/workflows/attribution-check.yml@main`. Merge this repository first: `@main` does not see the workflow until then. This repository runs the check on its own pull requests from the branch under review.
 - `python-ci.yml` and `install-check.yml` accept `python-versions: auto` (the newest `python-count`, default 3, supported CPython
   minors) and `auto-edges` (the declared `requires-python` floor plus the newest supported minor). A first job resolves them from
   endoflife.date and the caller's `requires-python` with `scripts/resolve_python_versions.py`, so a repository no longer
