@@ -1,0 +1,52 @@
+name: AI attribution
+
+# Callable from any casonk repository. This file also runs on pull requests and
+# pushes to main of casonk/.github itself, so a change to the check is tested
+# before it reaches callers. Callers must wait until this file is on main:
+# `uses: ...@main` cannot see it earlier.
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: >-
+          Runner label. A private repository can point this at its self-hosted
+          scale set; never use a self-hosted label for a public repository.
+        type: string
+        default: ubuntu-latest
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  attribution:
+    name: AI attribution
+    # Input defaults apply only to workflow_call. A direct run in this
+    # repository needs the same fallback.
+    runs-on: ${{ inputs.runs-on || 'ubuntu-latest' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Checkout the shared check when this is a calling repository
+        if: github.repository != 'casonk/.github'
+        uses: actions/checkout@v7
+        with:
+          repository: casonk/.github
+          ref: main
+          sparse-checkout: scripts
+          path: .attribution-check
+
+      - name: Fail commits or a pull-request description that attribute work to an AI tool
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REPOSITORY}" = "casonk/.github" ] && [ -f scripts/check_ai_attribution.sh ]; then
+            script="scripts/check_ai_attribution.sh"
+          else
+            script=".attribution-check/scripts/check_ai_attribution.sh"
+          fi
+          bash "${script}"
