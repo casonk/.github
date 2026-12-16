@@ -19,6 +19,7 @@ Public external references for `dot-github` (the `casonk/.github` repo).
 |---|---|---|
 | PyPI | https://pypi.org | Python package registry |
 | Gitleaks | https://github.com/gitleaks/gitleaks | Secret detection CLI and action |
+| endoflife.date | https://endoflife.date/api/python.json | Python release and end-of-life feed used to resolve the reusable CI matrix |
 
 ## Security Tooling
 
