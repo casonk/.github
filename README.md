@@ -50,6 +50,7 @@ Call these from any repository in the `casonk` account using `uses: casonk/.gith
 
 | Workflow | Purpose | Key Inputs |
 |---|---|---|
+| `change-detection.yml` | Reports which job groups a change needs, so callers skip the rest | `rules` (`name=REGEX` or `name!=REGEX` per line), `shared-ref`; output `groups` (JSON) |
 | `python-ci.yml` | Matrix Python CI: install, pre-commit, pytest; optional Codecov upload | `python-versions` (JSON array, `auto` or `auto-edges`), `python-count`, `install-extra`, `run-pytest`, `runs-on`, `coverage`, `coverage-source`, `coverage-use-oidc`, `coverage-fail-on-error`; secret `CODECOV_TOKEN` |
 | `install-check.yml` | Installs the package on Linux/macOS/Windows, then asserts every shipped module imports and every console script runs | `python-versions` (JSON array, `auto` or `auto-edges`), `operating-systems`, `install-extra` |
 | `secret-scan.yml` | Gitleaks secret scanning (push/PR + scheduled full history) | `gitleaks-version`, `runs-on` |

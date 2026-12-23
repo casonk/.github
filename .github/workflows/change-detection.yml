@@ -1,0 +1,82 @@
+name: Change Detection
+
+# Says which job groups a push or pull request needs, so a caller can skip the
+# rest with a job-level `if`. Do not use a workflow `paths:` filter instead: it
+# leaves a required check pending, and on a push it sees only the last push.
+#
+# A branch is compared with where it left the default branch, so a docs-only
+# follow-up commit still tests its code. The default branch compares only the
+# push. Every group runs on a manual, scheduled or tag run, or when the base
+# cannot be found.
+#
+# Usage from a calling repo:
+#
+#   jobs:
+#     changes:
+#       uses: casonk/.github/.github/workflows/change-detection.yml@main
+#       with:
+#         rules: |
+#           tests!=.*\.md|docs/.*
+#           install=src/.*|pyproject\.toml|README\.md|\.github/workflows/ci\.yml
+#     ci:
+#       needs: changes
+#       if: fromJSON(needs.changes.outputs.groups).tests
+#       uses: casonk/.github/.github/workflows/python-ci.yml@main
+#
+# Secret scanning and the attribution check must not be filtered.
+
+on:
+  workflow_call:
+    inputs:
+      rules:
+        description: >-
+          One rule per line: `name=REGEX` runs the group when a changed path matches,
+          `name!=REGEX` when a changed path does not match. Patterns match whole paths.
+        type: string
+        required: true
+      shared-ref:
+        description: 'Ref of casonk/.github to take scripts/detect_changes.py from'
+        type: string
+        default: 'main'
+    outputs:
+      groups:
+        description: 'JSON object of group name to boolean'
+        value: ${{ jobs.detect.outputs.groups }}
+
+permissions:
+  contents: read
+
+jobs:
+  detect:
+    name: detect
+    runs-on: ${{ vars.CI_RUNS_ON != '' && vars.CI_RUNS_ON || 'ubuntu-latest' }}
+    outputs:
+      groups: ${{ steps.detect.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: casonk/.github
+          ref: ${{ inputs.shared-ref }}
+          path: .ci-shared
+          sparse-checkout: scripts
+      - id: detect
+        env:
+          RULES: ${{ inputs.rules }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          BASE=""
+          case "$EVENT:$REF" in
+            pull_request:*) BASE="$(git merge-base "$PR_BASE" HEAD || true)" ;;
+            "push:refs/heads/$DEFAULT") BASE="$BEFORE" ;;
+            push:refs/heads/*) BASE="$(git merge-base "origin/$DEFAULT" HEAD || true)" ;;
+          esac
+          export BASE
+          python3 .ci-shared/scripts/detect_changes.py | tee -a "$GITHUB_OUTPUT"
