@@ -10,8 +10,6 @@ Mark items `[x]` when complete and move them to Done.
 
 ## Pending
 
-- [ ] [manual:2026-12-23] **Shared CI artifact upload.** Planned next: let the reusable workflows upload build artifacts
-  (for Python packages, the wheel and sdist), only when the files that feed them changed, with a short `retention-days`.
 - [ ] [manual:2026-10-15] **Ask GitHub Support to purge pre-rewrite commits** — this
   repository's published history was rewritten (most recently on 2026-10-15,
   to remove per-commit AI attribution trailers). GitHub keeps serving the old
@@ -25,6 +23,8 @@ Mark items `[x]` when complete and move them to Done.
 
 ## Done
 
+- [x] [manual:2026-12-23] **Shared CI artifact upload.** `python-build.yml` takes `retention-days`; CI callers upload
+  the wheel and sdist only when the packaged files changed.
 - [x] [manual:2026-12-23] **Shared CI change detection.** Provide one reusable workflow (or action) that reports which
   job groups a change needs, so callers stop keeping their own copy. Start from `scripts/ci_changes.sh` and the `changes`
   job in `tachometer`: callers supply their own path rules; a branch is compared with where it left `main`; an unknown
