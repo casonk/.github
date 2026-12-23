@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- `python-build.yml` takes `retention-days`, so CI callers can upload short-lived wheel and sdist artifacts. Release
+  callers are unaffected.
 - `change-detection.yml` reports which job groups a push or pull request needs from per-caller path rules
   (`scripts/detect_changes.py`). Opt-in: callers that do not use it are unaffected.
 - `attribution-check.yml` fails a pull request whose commits, title, or description attribute work to an AI tool, using the same four patterns as traction-control's `commit-msg` hook. Callers add `.github/workflows/attribution-check.yml` with `uses: casonk/.github/.github/workflows/attribution-check.yml@main`. Merge this repository first: `@main` does not see the workflow until then. This repository runs the check on its own pull requests from the branch under review.

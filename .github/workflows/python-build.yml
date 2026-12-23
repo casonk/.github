@@ -9,6 +9,10 @@ on:
           scale set; never use a self-hosted label for a public repository.
         type: string
         default: 'ubuntu-latest'
+      retention-days:
+        description: 'Days to keep the python-dist artifact. 0 uses the repository default.'
+        type: number
+        default: 0
 
 permissions:
   contents: read
@@ -27,3 +31,5 @@ jobs:
         with:
           name: python-dist
           path: dist/
+          retention-days: ${{ inputs.retention-days }}
+          if-no-files-found: error

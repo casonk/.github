@@ -165,6 +165,23 @@ jobs:
     uses: casonk/.github/.github/workflows/secret-scan.yml@main
 ```
 
+### Example: CI build artifacts
+
+Upload the wheel and sdist only when the packaged files changed, using the `install` group from `change-detection.yml`:
+
+```yaml
+  build:
+    needs: changes
+    if: fromJSON(needs.changes.outputs.groups).install
+    uses: casonk/.github/.github/workflows/python-build.yml@main
+    with:
+      runs-on: ${{ vars.CI_RUNS_ON || 'ubuntu-latest' }}
+      retention-days: 14
+```
+
+A build from a clean checkout holds only tracked files. Do not add generated, local or personal data to an artifact:
+anyone signed in to GitHub can download artifacts from a public repository.
+
 ### Example: Python publish caller
 
 ```yaml
