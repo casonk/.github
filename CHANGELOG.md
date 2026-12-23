@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- `change-detection.yml` reports which job groups a push or pull request needs from per-caller path rules
+  (`scripts/detect_changes.py`). Opt-in: callers that do not use it are unaffected.
 - `attribution-check.yml` fails a pull request whose commits, title, or description attribute work to an AI tool, using the same four patterns as traction-control's `commit-msg` hook. Callers add `.github/workflows/attribution-check.yml` with `uses: casonk/.github/.github/workflows/attribution-check.yml@main`. Merge this repository first: `@main` does not see the workflow until then. This repository runs the check on its own pull requests from the branch under review.
 - `python-ci.yml` and `install-check.yml` accept `python-versions: auto` (the newest `python-count`, default 3, supported CPython
   minors) and `auto-edges` (the declared `requires-python` floor plus the newest supported minor). A first job resolves them from
