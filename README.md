@@ -52,7 +52,7 @@ Call these from any repository in the `casonk` account using `uses: casonk/.gith
 |---|---|---|
 | `change-detection.yml` | Reports which job groups a change needs, so callers skip the rest | `rules` (`name=REGEX` or `name!=REGEX` per line), `shared-ref`; output `groups` (JSON) |
 | `python-ci.yml` | Matrix Python CI: install, pre-commit, pytest; optional Codecov upload | `python-versions` (JSON array, `auto` or `auto-edges`), `python-count`, `install-extra`, `run-pytest`, `runs-on`, `coverage`, `coverage-source`, `coverage-use-oidc`, `coverage-fail-on-error`; secret `CODECOV_TOKEN` |
-| `install-check.yml` | Installs the package on Linux/macOS/Windows, then asserts every shipped module imports and every console script runs | `python-versions` (JSON array, `auto` or `auto-edges`), `operating-systems`, `install-extra` |
+| `install-check.yml` | Installs the package on Linux/Windows (macOS only when a caller names it), then asserts every shipped module imports and every console script runs | `python-versions` (JSON array, `auto` or `auto-edges`), `operating-systems`, `install-extra` |
 | `secret-scan.yml` | Gitleaks secret scanning (push/PR + scheduled full history) | `gitleaks-version`, `runs-on` |
 | `attribution-check.yml` | Fail a pull request whose commits, title, or description attribute work to an AI tool | `runs-on` |
 | `python-build.yml` | Build a wheel and source distribution for a caller's publish job | `runs-on` |
@@ -114,12 +114,8 @@ jobs:
       install-extra: dev
 ```
 
-On a **private** repo, consider dropping macOS — Actions minutes are billed and
-macOS runners bill at 10x against Windows' 2x:
-
-```yaml
-      operating-systems: '["ubuntu-latest", "windows-latest"]'
-```
+macOS is not in the default matrix: hosted macOS runners are often never assigned, which leaves the check
+cancelled. Name `macos-latest` in `operating-systems` to add it.
 
 ### Pre-commit configuration
 
