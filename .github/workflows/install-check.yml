@@ -10,7 +10,8 @@ name: Install Check
 # can have a green test suite and a command that dies the first time anyone
 # types its name. That exact bug shipped in this portfolio.
 #
-# This is also the only place Windows and macOS get exercised.
+# This is also the only place Windows gets exercised. macOS is left out of the default matrix because hosted macOS
+# runners are often never assigned; a caller can still name `macos-latest` in `operating-systems`.
 #
 # Private repositories that run CI on self-hosted runners set the repository
 # variable CI_RUNS_ON to a scale-set name. Those runners are Linux pods, so for
@@ -45,7 +46,7 @@ on:
       operating-systems:
         description: 'JSON array of runner labels to install on'
         type: string
-        default: '["ubuntu-latest", "macos-latest", "windows-latest"]'
+        default: '["ubuntu-latest", "windows-latest"]'
       install-extra:
         description: 'pyproject.toml extra to install, e.g. "dev". Empty installs bare.'
         type: string

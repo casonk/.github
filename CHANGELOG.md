@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- `install-check.yml` no longer installs on macOS by default; hosted macOS runners were often never assigned.
+
 ### Added
 - `python-build.yml` takes `retention-days`, so CI callers can upload short-lived wheel and sdist artifacts. Release
   callers are unaffected.
